@@ -19,7 +19,42 @@ public class InstructorService {
         this.instructorRepository = instructorRepository;
     }
 
-    public List<Instructor> findAllInstructors() {
+    public List<Instructor> getAllInstructors() {
         return instructorRepository.findAll();
+    }
+
+    public Instructor getInstructorById(Long id) {
+        return instructorRepository.findById(id);
+    }
+
+    public Instructor createInstructor(Instructor instructor) {
+        if (!isValid(instructor)) {
+            return null;
+        }
+
+        return instructorRepository.create(instructor);
+    }
+
+    public Instructor updateInstructor(
+            Long id,
+            Instructor instructor
+    ) {
+        if (!isValid(instructor)) {
+            return null;
+        }
+
+        return instructorRepository.update(id, instructor);
+    }
+
+    public boolean deleteInstructorById(Long id) {
+        return instructorRepository.deleteById(id);
+    }
+
+    private boolean isValid(Instructor instructor) {
+        return instructor != null
+                && instructor.getName() != null
+                && !instructor.getName().isBlank()
+                && instructor.getEmail() != null
+                && !instructor.getEmail().isBlank();
     }
 }
